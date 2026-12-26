@@ -1,0 +1,39 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python development files
+.pytest_cache/
+.mypy_cache/
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Vivado generated files
+*.jou
+*.str
+*.backup.jou
+*.backup.log
+
+# Editor files
+.vscode/
+.idea/

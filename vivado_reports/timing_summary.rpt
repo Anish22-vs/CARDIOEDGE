@@ -1,0 +1,768 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date         : Sat Dec 26 17:05:05 2026
+| Host         : DESKTOP-RHOUPSN running 64-bit major release  (build 9200)
+| Command      : report_timing_summary -file C:/Users/anish/Desktop/VIVADO_REPORTS/timing_summary.rpt
+| Design       : cardioedge_top
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+Rule       Severity  Description                    Violations  
+---------  --------  -----------------------------  ----------  
+TIMING-18  Warning   Missing input or output delay  54          
+
+Note: This report is based on the most recent report_methodology run and may not be up-to-date. Run report_methodology on the current design for the latest report.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (18)
+6. checking no_output_delay (35)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (18)
+-------------------------------
+ There are 18 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (35)
+--------------------------------
+ There are 35 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      1.618        0.000                      0                  421        0.136        0.000                      0                  421       24.500        0.000                       0                   248  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock    Waveform(ns)       Period(ns)      Frequency(MHz)
+-----    ------------       ----------      --------------
+sys_clk  {0.000 25.000}     50.000          20.000          
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+sys_clk             1.618        0.000                      0                  421        0.136        0.000                      0                  421       24.500        0.000                       0                   248  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  sys_clk
+  To Clock:  sys_clk
+
+Setup :            0  Failing Endpoints,  Worst Slack        1.618ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.136ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack       24.500ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             1.618ns  (required time - arrival time)
+  Source:                 calculator/sample_count_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@25.000ns period=50.000ns})
+  Destination:            calculator/high_rate_alert_reg/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@25.000ns period=50.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            50.000ns  (sys_clk rise@50.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        47.985ns  (logic 29.718ns (61.932%)  route 18.267ns (38.068%))
+  Logic Levels:           151  (CARRY4=136 LUT1=1 LUT2=11 LUT3=1 LUT4=1 LUT6=1)
+  Clock Path Skew:        -0.107ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.212ns = ( 54.212 - 50.000 ) 
+    Source Clock Delay      (SCD):    4.641ns
+    Clock Pessimism Removal (CPR):    0.322ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    M18                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    M18                  IBUF (Prop_ibuf_I_O)         0.938     0.938 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.972     2.910    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.006 r  clk_IBUF_BUFG_inst/O
+                         net (fo=247, routed)         1.635     4.641    calculator/clk_IBUF_BUFG
+    SLICE_X59Y10         FDRE                                         r  calculator/sample_count_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X59Y10         FDRE (Prop_fdre_C_Q)         0.456     5.097 r  calculator/sample_count_reg[0]/Q
+                         net (fo=5, routed)           0.817     5.914    calculator/sample_count_reg[0]
+    SLICE_X58Y10         LUT2 (Prop_lut2_I0_O)        0.124     6.038 r  calculator/rr_interval_carry_i_4/O
+                         net (fo=1, routed)           0.000     6.038    calculator/rr_interval_carry_i_4_n_0
+    SLICE_X58Y10         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     6.570 r  calculator/rr_interval_carry/CO[3]
+                         net (fo=1, routed)           0.000     6.570    calculator/rr_interval_carry_n_0
+    SLICE_X58Y11         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     6.904 f  calculator/rr_interval_carry__0/O[1]
+                         net (fo=16, routed)          0.929     7.833    calculator/rr_interval[5]
+    SLICE_X63Y18         LUT1 (Prop_lut1_I0_O)        0.303     8.136 r  calculator/calculated_bpm0__0_i_7/O
+                         net (fo=1, routed)           0.000     8.136    calculator/calculated_bpm0__0_i_7_n_0
+    SLICE_X63Y18         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     8.686 r  calculator/calculated_bpm0__0/CO[3]
+                         net (fo=1, routed)           0.000     8.686    calculator/calculated_bpm0__0_n_0
+    SLICE_X63Y19         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.800 r  calculator/calculated_bpm0__1/CO[3]
+                         net (fo=1, routed)           0.000     8.800    calculator/calculated_bpm0__1_n_0
+    SLICE_X63Y20         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.914 r  calculator/calculated_bpm0__2/CO[3]
+                         net (fo=1, routed)           0.000     8.914    calculator/calculated_bpm0__2_n_0
+    SLICE_X63Y21         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.028 r  calculator/calculated_bpm0__3/CO[3]
+                         net (fo=1, routed)           0.000     9.028    calculator/calculated_bpm0__3_n_0
+    SLICE_X63Y22         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.142 r  calculator/calculated_bpm0__4/CO[3]
+                         net (fo=1, routed)           0.000     9.142    calculator/calculated_bpm0__4_n_0
+    SLICE_X63Y23         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.256 r  calculator/calculated_bpm0__5/CO[3]
+                         net (fo=1, routed)           0.000     9.256    calculator/calculated_bpm0__5_n_0
+    SLICE_X63Y24         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.370 r  calculator/calculated_bpm0__6/CO[3]
+                         net (fo=1, routed)           0.009     9.379    calculator/calculated_bpm0__6_n_0
+    SLICE_X63Y25         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.293     9.672 r  calculator/calculated_bpm0__7/CO[0]
+                         net (fo=38, routed)          0.975    10.647    calculator/calculated_bpm0__134[14]
+    SLICE_X62Y17         LUT2 (Prop_lut2_I1_O)        0.373    11.020 r  calculator/calculated_bpm0__8_i_4/O
+                         net (fo=1, routed)           0.000    11.020    calculator/calculated_bpm0__8_i_4_n_0
+    SLICE_X62Y17         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.570 r  calculator/calculated_bpm0__8/CO[3]
+                         net (fo=1, routed)           0.000    11.570    calculator/calculated_bpm0__8_n_0
+    SLICE_X62Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.684 r  calculator/calculated_bpm0__9/CO[3]
+                         net (fo=1, routed)           0.000    11.684    calculator/calculated_bpm0__9_n_0
+    SLICE_X62Y19         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.798 r  calculator/calculated_bpm0__10/CO[3]
+                         net (fo=1, routed)           0.000    11.798    calculator/calculated_bpm0__10_n_0
+    SLICE_X62Y20         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.912 r  calculator/calculated_bpm0__11/CO[3]
+                         net (fo=1, routed)           0.000    11.912    calculator/calculated_bpm0__11_n_0
+    SLICE_X62Y21         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.026 r  calculator/calculated_bpm0__12/CO[3]
+                         net (fo=1, routed)           0.000    12.026    calculator/calculated_bpm0__12_n_0
+    SLICE_X62Y22         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.140 r  calculator/calculated_bpm0__13/CO[3]
+                         net (fo=1, routed)           0.000    12.140    calculator/calculated_bpm0__13_n_0
+    SLICE_X62Y23         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.254 r  calculator/calculated_bpm0__14/CO[3]
+                         net (fo=1, routed)           0.000    12.254    calculator/calculated_bpm0__14_n_0
+    SLICE_X62Y24         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.368 r  calculator/calculated_bpm0__15/CO[3]
+                         net (fo=1, routed)           0.009    12.377    calculator/calculated_bpm0__15_n_0
+    SLICE_X62Y25         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.178    12.555 r  calculator/calculated_bpm0__16/CO[1]
+                         net (fo=37, routed)          1.075    13.630    calculator/calculated_bpm0__134[13]
+    SLICE_X61Y17         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.785    14.415 r  calculator/calculated_bpm0__17/CO[3]
+                         net (fo=1, routed)           0.000    14.415    calculator/calculated_bpm0__17_n_0
+    SLICE_X61Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.529 r  calculator/calculated_bpm0__18/CO[3]
+                         net (fo=1, routed)           0.000    14.529    calculator/calculated_bpm0__18_n_0
+    SLICE_X61Y19         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.643 r  calculator/calculated_bpm0__19/CO[3]
+                         net (fo=1, routed)           0.000    14.643    calculator/calculated_bpm0__19_n_0
+    SLICE_X61Y20         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.757 r  calculator/calculated_bpm0__20/CO[3]
+                         net (fo=1, routed)           0.000    14.757    calculator/calculated_bpm0__20_n_0
+    SLICE_X61Y21         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.871 r  calculator/calculated_bpm0__21/CO[3]
+                         net (fo=1, routed)           0.000    14.871    calculator/calculated_bpm0__21_n_0
+    SLICE_X61Y22         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.985 r  calculator/calculated_bpm0__22/CO[3]
+                         net (fo=1, routed)           0.000    14.985    calculator/calculated_bpm0__22_n_0
+    SLICE_X61Y23         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    15.099 r  calculator/calculated_bpm0__23/CO[3]
+                         net (fo=1, routed)           0.000    15.099    calculator/calculated_bpm0__23_n_0
+    SLICE_X61Y24         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    15.213 r  calculator/calculated_bpm0__24/CO[3]
+                         net (fo=1, routed)           0.009    15.222    calculator/calculated_bpm0__24_n_0
+    SLICE_X61Y25         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.178    15.400 r  calculator/calculated_bpm0__25/CO[1]
+                         net (fo=38, routed)          1.212    16.612    calculator/calculated_bpm0__134[12]
+    SLICE_X60Y15         LUT2 (Prop_lut2_I1_O)        0.329    16.941 r  calculator/calculated_bpm0__26_i_4/O
+                         net (fo=1, routed)           0.000    16.941    calculator/calculated_bpm0__26_i_4_n_0
+    SLICE_X60Y15         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    17.474 r  calculator/calculated_bpm0__26/CO[3]
+                         net (fo=1, routed)           0.000    17.474    calculator/calculated_bpm0__26_n_0
+    SLICE_X60Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    17.591 r  calculator/calculated_bpm0__27/CO[3]
+                         net (fo=1, routed)           0.000    17.591    calculator/calculated_bpm0__27_n_0
+    SLICE_X60Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    17.708 r  calculator/calculated_bpm0__28/CO[3]
+                         net (fo=1, routed)           0.000    17.708    calculator/calculated_bpm0__28_n_0
+    SLICE_X60Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    17.825 r  calculator/calculated_bpm0__29/CO[3]
+                         net (fo=1, routed)           0.000    17.825    calculator/calculated_bpm0__29_n_0
+    SLICE_X60Y19         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    17.942 r  calculator/calculated_bpm0__30/CO[3]
+                         net (fo=1, routed)           0.000    17.942    calculator/calculated_bpm0__30_n_0
+    SLICE_X60Y20         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    18.059 r  calculator/calculated_bpm0__31/CO[3]
+                         net (fo=1, routed)           0.000    18.059    calculator/calculated_bpm0__31_n_0
+    SLICE_X60Y21         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    18.176 r  calculator/calculated_bpm0__32/CO[3]
+                         net (fo=1, routed)           0.000    18.176    calculator/calculated_bpm0__32_n_0
+    SLICE_X60Y22         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    18.293 r  calculator/calculated_bpm0__33/CO[3]
+                         net (fo=1, routed)           0.000    18.293    calculator/calculated_bpm0__33_n_0
+    SLICE_X60Y23         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.179    18.472 r  calculator/calculated_bpm0__34/CO[1]
+                         net (fo=37, routed)          1.115    19.587    calculator/calculated_bpm0__134[11]
+    SLICE_X56Y14         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.803    20.390 r  calculator/calculated_bpm0__35/CO[3]
+                         net (fo=1, routed)           0.000    20.390    calculator/calculated_bpm0__35_n_0
+    SLICE_X56Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    20.507 r  calculator/calculated_bpm0__36/CO[3]
+                         net (fo=1, routed)           0.000    20.507    calculator/calculated_bpm0__36_n_0
+    SLICE_X56Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    20.624 r  calculator/calculated_bpm0__37/CO[3]
+                         net (fo=1, routed)           0.000    20.624    calculator/calculated_bpm0__37_n_0
+    SLICE_X56Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    20.741 r  calculator/calculated_bpm0__38/CO[3]
+                         net (fo=1, routed)           0.000    20.741    calculator/calculated_bpm0__38_n_0
+    SLICE_X56Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    20.858 r  calculator/calculated_bpm0__39/CO[3]
+                         net (fo=1, routed)           0.000    20.858    calculator/calculated_bpm0__39_n_0
+    SLICE_X56Y19         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    20.975 r  calculator/calculated_bpm0__40/CO[3]
+                         net (fo=1, routed)           0.000    20.975    calculator/calculated_bpm0__40_n_0
+    SLICE_X56Y20         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    21.092 r  calculator/calculated_bpm0__41/CO[3]
+                         net (fo=1, routed)           0.000    21.092    calculator/calculated_bpm0__41_n_0
+    SLICE_X56Y21         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    21.209 r  calculator/calculated_bpm0__42/CO[3]
+                         net (fo=1, routed)           0.000    21.209    calculator/calculated_bpm0__42_n_0
+    SLICE_X56Y22         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.179    21.388 r  calculator/calculated_bpm0__43/CO[1]
+                         net (fo=38, routed)          1.042    22.430    calculator/calculated_bpm0__134[10]
+    SLICE_X57Y17         LUT2 (Prop_lut2_I1_O)        0.332    22.762 r  calculator/calculated_bpm0__44_i_4/O
+                         net (fo=1, routed)           0.000    22.762    calculator/calculated_bpm0__44_i_4_n_0
+    SLICE_X57Y17         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    23.312 r  calculator/calculated_bpm0__44/CO[3]
+                         net (fo=1, routed)           0.000    23.312    calculator/calculated_bpm0__44_n_0
+    SLICE_X57Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    23.426 r  calculator/calculated_bpm0__45/CO[3]
+                         net (fo=1, routed)           0.000    23.426    calculator/calculated_bpm0__45_n_0
+    SLICE_X57Y19         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    23.540 r  calculator/calculated_bpm0__46/CO[3]
+                         net (fo=1, routed)           0.000    23.540    calculator/calculated_bpm0__46_n_0
+    SLICE_X57Y20         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    23.654 r  calculator/calculated_bpm0__47/CO[3]
+                         net (fo=1, routed)           0.000    23.654    calculator/calculated_bpm0__47_n_0
+    SLICE_X57Y21         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    23.768 r  calculator/calculated_bpm0__48/CO[3]
+                         net (fo=1, routed)           0.000    23.768    calculator/calculated_bpm0__48_n_0
+    SLICE_X57Y22         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    23.882 r  calculator/calculated_bpm0__49/CO[3]
+                         net (fo=1, routed)           0.000    23.882    calculator/calculated_bpm0__49_n_0
+    SLICE_X57Y23         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    23.996 r  calculator/calculated_bpm0__50/CO[3]
+                         net (fo=1, routed)           0.000    23.996    calculator/calculated_bpm0__50_n_0
+    SLICE_X57Y24         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    24.110 r  calculator/calculated_bpm0__51/CO[3]
+                         net (fo=1, routed)           0.009    24.119    calculator/calculated_bpm0__51_n_0
+    SLICE_X57Y25         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.178    24.297 r  calculator/calculated_bpm0__52/CO[1]
+                         net (fo=38, routed)          1.092    25.390    calculator/calculated_bpm0__134[9]
+    SLICE_X53Y19         LUT2 (Prop_lut2_I1_O)        0.329    25.719 r  calculator/calculated_bpm0__53_i_4/O
+                         net (fo=1, routed)           0.000    25.719    calculator/calculated_bpm0__53_i_4_n_0
+    SLICE_X53Y19         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    26.269 r  calculator/calculated_bpm0__53/CO[3]
+                         net (fo=1, routed)           0.000    26.269    calculator/calculated_bpm0__53_n_0
+    SLICE_X53Y20         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.383 r  calculator/calculated_bpm0__54/CO[3]
+                         net (fo=1, routed)           0.000    26.383    calculator/calculated_bpm0__54_n_0
+    SLICE_X53Y21         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.497 r  calculator/calculated_bpm0__55/CO[3]
+                         net (fo=1, routed)           0.000    26.497    calculator/calculated_bpm0__55_n_0
+    SLICE_X53Y22         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.611 r  calculator/calculated_bpm0__56/CO[3]
+                         net (fo=1, routed)           0.000    26.611    calculator/calculated_bpm0__56_n_0
+    SLICE_X53Y23         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.725 r  calculator/calculated_bpm0__57/CO[3]
+                         net (fo=1, routed)           0.000    26.725    calculator/calculated_bpm0__57_n_0
+    SLICE_X53Y24         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.839 r  calculator/calculated_bpm0__58/CO[3]
+                         net (fo=1, routed)           0.009    26.848    calculator/calculated_bpm0__58_n_0
+    SLICE_X53Y25         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.962 r  calculator/calculated_bpm0__59/CO[3]
+                         net (fo=1, routed)           0.000    26.962    calculator/calculated_bpm0__59_n_0
+    SLICE_X53Y26         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    27.076 r  calculator/calculated_bpm0__60/CO[3]
+                         net (fo=1, routed)           0.000    27.076    calculator/calculated_bpm0__60_n_0
+    SLICE_X53Y27         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.178    27.254 r  calculator/calculated_bpm0__61/CO[1]
+                         net (fo=38, routed)          1.120    28.374    calculator/calculated_bpm0__134[8]
+    SLICE_X49Y15         LUT2 (Prop_lut2_I1_O)        0.329    28.703 r  calculator/calculated_bpm0__62_i_4/O
+                         net (fo=1, routed)           0.000    28.703    calculator/calculated_bpm0__62_i_4_n_0
+    SLICE_X49Y15         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    29.253 r  calculator/calculated_bpm0__62/CO[3]
+                         net (fo=1, routed)           0.000    29.253    calculator/calculated_bpm0__62_n_0
+    SLICE_X49Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.367 r  calculator/calculated_bpm0__63/CO[3]
+                         net (fo=1, routed)           0.000    29.367    calculator/calculated_bpm0__63_n_0
+    SLICE_X49Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.481 r  calculator/calculated_bpm0__64/CO[3]
+                         net (fo=1, routed)           0.000    29.481    calculator/calculated_bpm0__64_n_0
+    SLICE_X49Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.595 r  calculator/calculated_bpm0__65/CO[3]
+                         net (fo=1, routed)           0.000    29.595    calculator/calculated_bpm0__65_n_0
+    SLICE_X49Y19         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.709 r  calculator/calculated_bpm0__66/CO[3]
+                         net (fo=1, routed)           0.000    29.709    calculator/calculated_bpm0__66_n_0
+    SLICE_X49Y20         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.823 r  calculator/calculated_bpm0__67/CO[3]
+                         net (fo=1, routed)           0.000    29.823    calculator/calculated_bpm0__67_n_0
+    SLICE_X49Y21         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.937 r  calculator/calculated_bpm0__68/CO[3]
+                         net (fo=1, routed)           0.000    29.937    calculator/calculated_bpm0__68_n_0
+    SLICE_X49Y22         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.051 r  calculator/calculated_bpm0__69/CO[3]
+                         net (fo=1, routed)           0.000    30.051    calculator/calculated_bpm0__69_n_0
+    SLICE_X49Y23         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.178    30.229 r  calculator/calculated_bpm0__70/CO[1]
+                         net (fo=37, routed)          1.072    31.301    calculator/calculated_bpm0__134[7]
+    SLICE_X48Y13         LUT2 (Prop_lut2_I1_O)        0.329    31.630 r  calculator/calculated_bpm0__71_i_3/O
+                         net (fo=1, routed)           0.000    31.630    calculator/calculated_bpm0__71_i_3_n_0
+    SLICE_X48Y13         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    32.180 r  calculator/calculated_bpm0__71/CO[3]
+                         net (fo=1, routed)           0.000    32.180    calculator/calculated_bpm0__71_n_0
+    SLICE_X48Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    32.294 r  calculator/calculated_bpm0__72/CO[3]
+                         net (fo=1, routed)           0.000    32.294    calculator/calculated_bpm0__72_n_0
+    SLICE_X48Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    32.408 r  calculator/calculated_bpm0__73/CO[3]
+                         net (fo=1, routed)           0.000    32.408    calculator/calculated_bpm0__73_n_0
+    SLICE_X48Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    32.522 r  calculator/calculated_bpm0__74/CO[3]
+                         net (fo=1, routed)           0.000    32.522    calculator/calculated_bpm0__74_n_0
+    SLICE_X48Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    32.636 r  calculator/calculated_bpm0__75/CO[3]
+                         net (fo=1, routed)           0.000    32.636    calculator/calculated_bpm0__75_n_0
+    SLICE_X48Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    32.750 r  calculator/calculated_bpm0__76/CO[3]
+                         net (fo=1, routed)           0.000    32.750    calculator/calculated_bpm0__76_n_0
+    SLICE_X48Y19         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    32.864 r  calculator/calculated_bpm0__77/CO[3]
+                         net (fo=1, routed)           0.000    32.864    calculator/calculated_bpm0__77_n_0
+    SLICE_X48Y20         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    32.978 r  calculator/calculated_bpm0__78/CO[3]
+                         net (fo=1, routed)           0.000    32.978    calculator/calculated_bpm0__78_n_0
+    SLICE_X48Y21         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.178    33.156 r  calculator/calculated_bpm0__79/CO[1]
+                         net (fo=38, routed)          1.015    34.171    calculator/calculated_bpm0__134[6]
+    SLICE_X50Y13         LUT2 (Prop_lut2_I1_O)        0.329    34.500 r  calculator/calculated_bpm0__80_i_3/O
+                         net (fo=1, routed)           0.000    34.500    calculator/calculated_bpm0__80_i_3_n_0
+    SLICE_X50Y13         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    35.033 r  calculator/calculated_bpm0__80/CO[3]
+                         net (fo=1, routed)           0.000    35.033    calculator/calculated_bpm0__80_n_0
+    SLICE_X50Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    35.150 r  calculator/calculated_bpm0__81/CO[3]
+                         net (fo=1, routed)           0.000    35.150    calculator/calculated_bpm0__81_n_0
+    SLICE_X50Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    35.267 r  calculator/calculated_bpm0__82/CO[3]
+                         net (fo=1, routed)           0.000    35.267    calculator/calculated_bpm0__82_n_0
+    SLICE_X50Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    35.384 r  calculator/calculated_bpm0__83/CO[3]
+                         net (fo=1, routed)           0.000    35.384    calculator/calculated_bpm0__83_n_0
+    SLICE_X50Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    35.501 r  calculator/calculated_bpm0__84/CO[3]
+                         net (fo=1, routed)           0.000    35.501    calculator/calculated_bpm0__84_n_0
+    SLICE_X50Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    35.618 r  calculator/calculated_bpm0__85/CO[3]
+                         net (fo=1, routed)           0.000    35.618    calculator/calculated_bpm0__85_n_0
+    SLICE_X50Y19         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    35.735 r  calculator/calculated_bpm0__86/CO[3]
+                         net (fo=1, routed)           0.000    35.735    calculator/calculated_bpm0__86_n_0
+    SLICE_X50Y20         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    35.852 r  calculator/calculated_bpm0__87/CO[3]
+                         net (fo=1, routed)           0.000    35.852    calculator/calculated_bpm0__87_n_0
+    SLICE_X50Y21         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.179    36.031 r  calculator/calculated_bpm0__88/CO[1]
+                         net (fo=39, routed)          1.096    37.127    calculator/calculated_bpm0__134[5]
+    SLICE_X52Y11         LUT2 (Prop_lut2_I1_O)        0.332    37.459 r  calculator/calculated_bpm0__89_i_4/O
+                         net (fo=1, routed)           0.000    37.459    calculator/calculated_bpm0__89_i_4_n_0
+    SLICE_X52Y11         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    37.992 r  calculator/calculated_bpm0__89/CO[3]
+                         net (fo=1, routed)           0.000    37.992    calculator/calculated_bpm0__89_n_0
+    SLICE_X52Y12         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    38.109 r  calculator/calculated_bpm0__90/CO[3]
+                         net (fo=1, routed)           0.000    38.109    calculator/calculated_bpm0__90_n_0
+    SLICE_X52Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    38.226 r  calculator/calculated_bpm0__91/CO[3]
+                         net (fo=1, routed)           0.000    38.226    calculator/calculated_bpm0__91_n_0
+    SLICE_X52Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    38.343 r  calculator/calculated_bpm0__92/CO[3]
+                         net (fo=1, routed)           0.000    38.343    calculator/calculated_bpm0__92_n_0
+    SLICE_X52Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    38.460 r  calculator/calculated_bpm0__93/CO[3]
+                         net (fo=1, routed)           0.000    38.460    calculator/calculated_bpm0__93_n_0
+    SLICE_X52Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    38.577 r  calculator/calculated_bpm0__94/CO[3]
+                         net (fo=1, routed)           0.000    38.577    calculator/calculated_bpm0__94_n_0
+    SLICE_X52Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    38.694 r  calculator/calculated_bpm0__95/CO[3]
+                         net (fo=1, routed)           0.000    38.694    calculator/calculated_bpm0__95_n_0
+    SLICE_X52Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    38.811 r  calculator/calculated_bpm0__96/CO[3]
+                         net (fo=1, routed)           0.000    38.811    calculator/calculated_bpm0__96_n_0
+    SLICE_X52Y19         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.179    38.990 r  calculator/calculated_bpm0__97/CO[1]
+                         net (fo=39, routed)          0.990    39.980    calculator/calculated_bpm0__134[4]
+    SLICE_X51Y12         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.788    40.768 r  calculator/calculated_bpm0__98/CO[3]
+                         net (fo=1, routed)           0.000    40.768    calculator/calculated_bpm0__98_n_0
+    SLICE_X51Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    40.882 r  calculator/calculated_bpm0__99/CO[3]
+                         net (fo=1, routed)           0.000    40.882    calculator/calculated_bpm0__99_n_0
+    SLICE_X51Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    40.996 r  calculator/calculated_bpm0__100/CO[3]
+                         net (fo=1, routed)           0.000    40.996    calculator/calculated_bpm0__100_n_0
+    SLICE_X51Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    41.110 r  calculator/calculated_bpm0__101/CO[3]
+                         net (fo=1, routed)           0.000    41.110    calculator/calculated_bpm0__101_n_0
+    SLICE_X51Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    41.224 r  calculator/calculated_bpm0__102/CO[3]
+                         net (fo=1, routed)           0.000    41.224    calculator/calculated_bpm0__102_n_0
+    SLICE_X51Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    41.338 r  calculator/calculated_bpm0__103/CO[3]
+                         net (fo=1, routed)           0.000    41.338    calculator/calculated_bpm0__103_n_0
+    SLICE_X51Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    41.452 r  calculator/calculated_bpm0__104/CO[3]
+                         net (fo=1, routed)           0.000    41.452    calculator/calculated_bpm0__104_n_0
+    SLICE_X51Y19         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    41.566 r  calculator/calculated_bpm0__105/CO[3]
+                         net (fo=1, routed)           0.000    41.566    calculator/calculated_bpm0__105_n_0
+    SLICE_X51Y20         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.178    41.744 r  calculator/calculated_bpm0__106/CO[1]
+                         net (fo=39, routed)          1.074    42.818    calculator/calculated_bpm0__134[3]
+    SLICE_X53Y10         LUT2 (Prop_lut2_I1_O)        0.329    43.147 r  calculator/calculated_bpm0__107_i_4/O
+                         net (fo=1, routed)           0.000    43.147    calculator/calculated_bpm0__107_i_4_n_0
+    SLICE_X53Y10         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    43.697 r  calculator/calculated_bpm0__107/CO[3]
+                         net (fo=1, routed)           0.000    43.697    calculator/calculated_bpm0__107_n_0
+    SLICE_X53Y11         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    43.811 r  calculator/calculated_bpm0__108/CO[3]
+                         net (fo=1, routed)           0.000    43.811    calculator/calculated_bpm0__108_n_0
+    SLICE_X53Y12         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    43.925 r  calculator/calculated_bpm0__109/CO[3]
+                         net (fo=1, routed)           0.000    43.925    calculator/calculated_bpm0__109_n_0
+    SLICE_X53Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    44.039 r  calculator/calculated_bpm0__110/CO[3]
+                         net (fo=1, routed)           0.000    44.039    calculator/calculated_bpm0__110_n_0
+    SLICE_X53Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    44.153 r  calculator/calculated_bpm0__111/CO[3]
+                         net (fo=1, routed)           0.000    44.153    calculator/calculated_bpm0__111_n_0
+    SLICE_X53Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    44.267 r  calculator/calculated_bpm0__112/CO[3]
+                         net (fo=1, routed)           0.000    44.267    calculator/calculated_bpm0__112_n_0
+    SLICE_X53Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    44.381 r  calculator/calculated_bpm0__113/CO[3]
+                         net (fo=1, routed)           0.000    44.381    calculator/calculated_bpm0__113_n_0
+    SLICE_X53Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    44.495 r  calculator/calculated_bpm0__114/CO[3]
+                         net (fo=1, routed)           0.000    44.495    calculator/calculated_bpm0__114_n_0
+    SLICE_X53Y18         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.178    44.673 r  calculator/calculated_bpm0__115/CO[1]
+                         net (fo=39, routed)          1.047    45.720    calculator/calculated_bpm0__134[2]
+    SLICE_X54Y11         LUT2 (Prop_lut2_I1_O)        0.329    46.049 r  calculator/calculated_bpm0__116_i_4/O
+                         net (fo=1, routed)           0.000    46.049    calculator/calculated_bpm0__116_i_4_n_0
+    SLICE_X54Y11         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    46.582 r  calculator/calculated_bpm0__116/CO[3]
+                         net (fo=1, routed)           0.000    46.582    calculator/calculated_bpm0__116_n_0
+    SLICE_X54Y12         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    46.699 r  calculator/calculated_bpm0__117/CO[3]
+                         net (fo=1, routed)           0.000    46.699    calculator/calculated_bpm0__117_n_0
+    SLICE_X54Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    46.816 r  calculator/calculated_bpm0__118/CO[3]
+                         net (fo=1, routed)           0.000    46.816    calculator/calculated_bpm0__118_n_0
+    SLICE_X54Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    46.933 r  calculator/calculated_bpm0__119/CO[3]
+                         net (fo=1, routed)           0.000    46.933    calculator/calculated_bpm0__119_n_0
+    SLICE_X54Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    47.050 r  calculator/calculated_bpm0__120/CO[3]
+                         net (fo=1, routed)           0.000    47.050    calculator/calculated_bpm0__120_n_0
+    SLICE_X54Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    47.167 r  calculator/calculated_bpm0__121/CO[3]
+                         net (fo=1, routed)           0.000    47.167    calculator/calculated_bpm0__121_n_0
+    SLICE_X54Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    47.284 r  calculator/calculated_bpm0__122/CO[3]
+                         net (fo=1, routed)           0.000    47.284    calculator/calculated_bpm0__122_n_0
+    SLICE_X54Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    47.401 r  calculator/calculated_bpm0__123/CO[3]
+                         net (fo=1, routed)           0.000    47.401    calculator/calculated_bpm0__123_n_0
+    SLICE_X54Y19         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.179    47.580 r  calculator/calculated_bpm0__124/CO[1]
+                         net (fo=38, routed)          0.933    48.513    calculator/calculated_bpm0__134[1]
+    SLICE_X55Y11         LUT3 (Prop_lut3_I0_O)        0.332    48.845 r  calculator/calculated_bpm0__125_i_4/O
+                         net (fo=1, routed)           0.000    48.845    calculator/calculated_bpm0__125_i_4_n_0
+    SLICE_X55Y11         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    49.395 r  calculator/calculated_bpm0__125/CO[3]
+                         net (fo=1, routed)           0.000    49.395    calculator/calculated_bpm0__125_n_0
+    SLICE_X55Y12         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    49.509 r  calculator/calculated_bpm0__126/CO[3]
+                         net (fo=1, routed)           0.000    49.509    calculator/calculated_bpm0__126_n_0
+    SLICE_X55Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    49.623 r  calculator/calculated_bpm0__127/CO[3]
+                         net (fo=1, routed)           0.000    49.623    calculator/calculated_bpm0__127_n_0
+    SLICE_X55Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    49.737 r  calculator/calculated_bpm0__128/CO[3]
+                         net (fo=1, routed)           0.000    49.737    calculator/calculated_bpm0__128_n_0
+    SLICE_X55Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    49.851 r  calculator/calculated_bpm0__129/CO[3]
+                         net (fo=1, routed)           0.000    49.851    calculator/calculated_bpm0__129_n_0
+    SLICE_X55Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    49.965 r  calculator/calculated_bpm0__130/CO[3]
+                         net (fo=1, routed)           0.000    49.965    calculator/calculated_bpm0__130_n_0
+    SLICE_X55Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    50.079 r  calculator/calculated_bpm0__131/CO[3]
+                         net (fo=1, routed)           0.000    50.079    calculator/calculated_bpm0__131_n_0
+    SLICE_X55Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    50.193 r  calculator/calculated_bpm0__132/CO[3]
+                         net (fo=1, routed)           0.000    50.193    calculator/calculated_bpm0__132_n_0
+    SLICE_X55Y19         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.293    50.486 r  calculator/calculated_bpm0__133/CO[0]
+                         net (fo=2, routed)           0.642    51.128    calculator/calculated_bpm0__134[0]
+    SLICE_X56Y13         LUT6 (Prop_lut6_I0_O)        0.373    51.501 r  calculator/high_rate_alert_i_2/O
+                         net (fo=1, routed)           0.638    52.139    calculator/high_rate_alert_i_2_n_0
+    SLICE_X56Y13         LUT4 (Prop_lut4_I1_O)        0.150    52.289 r  calculator/high_rate_alert_i_1/O
+                         net (fo=1, routed)           0.336    52.625    calculator/high_rate_alert_i_1_n_0
+    SLICE_X56Y13         FDRE                                         r  calculator/high_rate_alert_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   50.000    50.000 r  
+    M18                                               0.000    50.000 r  clk (IN)
+                         net (fo=0)                   0.000    50.000    clk
+    M18                  IBUF (Prop_ibuf_I_O)         0.805    50.805 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.868    52.673    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    52.764 r  clk_IBUF_BUFG_inst/O
+                         net (fo=247, routed)         1.448    54.212    calculator/clk_IBUF_BUFG
+    SLICE_X56Y13         FDRE                                         r  calculator/high_rate_alert_reg/C
+                         clock pessimism              0.322    54.534    
+                         clock uncertainty           -0.035    54.499    
+    SLICE_X56Y13         FDRE (Setup_fdre_C_D)       -0.255    54.244    calculator/high_rate_alert_reg
+  -------------------------------------------------------------------
+                         required time                         54.244    
+                         arrival time                         -52.625    
+  -------------------------------------------------------------------
+                         slack                                  1.618    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.136ns  (arrival time - required time)
+  Source:                 filter_inst/delay2_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@25.000ns period=50.000ns})
+  Destination:            filter_inst/delay3_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@25.000ns period=50.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.212ns  (logic 0.141ns (66.546%)  route 0.071ns (33.454%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.000ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.938ns
+    Source Clock Delay      (SCD):    1.422ns
+    Clock Pessimism Removal (CPR):    0.516ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    M18                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    M18                  IBUF (Prop_ibuf_I_O)         0.167     0.167 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           0.634     0.801    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.827 r  clk_IBUF_BUFG_inst/O
+                         net (fo=247, routed)         0.595     1.422    filter_inst/CLK
+    SLICE_X58Y0          FDRE                                         r  filter_inst/delay2_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X58Y0          FDRE (Prop_fdre_C_Q)         0.141     1.563 r  filter_inst/delay2_reg[4]/Q
+                         net (fo=4, routed)           0.071     1.634    filter_inst/delay2[4]
+    SLICE_X58Y0          FDRE                                         r  filter_inst/delay3_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    M18                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    M18                  IBUF (Prop_ibuf_I_O)         0.356     0.356 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           0.689     1.044    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     1.073 r  clk_IBUF_BUFG_inst/O
+                         net (fo=247, routed)         0.865     1.938    filter_inst/CLK
+    SLICE_X58Y0          FDRE                                         r  filter_inst/delay3_reg[4]/C
+                         clock pessimism             -0.516     1.422    
+    SLICE_X58Y0          FDRE (Hold_fdre_C_D)         0.076     1.498    filter_inst/delay3_reg[4]
+  -------------------------------------------------------------------
+                         required time                         -1.498    
+                         arrival time                           1.634    
+  -------------------------------------------------------------------
+                         slack                                  0.136    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         sys_clk
+Waveform(ns):       { 0.000 25.000 }
+Period(ns):         50.000
+Sources:            { clk }
+
+Check Type        Corner  Lib Pin  Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location       Pin
+Min Period        n/a     BUFG/I   n/a            2.155         50.000      47.845     BUFGCTRL_X0Y0  clk_IBUF_BUFG_inst/I
+Low Pulse Width   Slow    FDRE/C   n/a            0.500         25.000      24.500     SLICE_X55Y19   calculator/bpm_reg[0]/C
+High Pulse Width  Slow    FDRE/C   n/a            0.500         25.000      24.500     SLICE_X55Y19   calculator/bpm_reg[0]/C
+
+
+

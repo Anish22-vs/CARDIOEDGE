@@ -1,0 +1,20 @@
+Time: 1.02s | BPM: 73 | WITHIN RANGE
+Time: 1.84s | BPM: 73 | WITHIN RANGE
+Time: 2.63s | BPM: 75 | WITHIN RANGE
+Time: 3.42s | BPM: 76 | WITHIN RANGE
+Time: 4.21s | BPM: 76 | WITHIN RANGE
+Time: 5.03s | BPM: 73 | WITHIN RANGE
+Time: 5.68s | BPM: 91 | WITHIN RANGE
+Time: 6.67s | BPM: 60 | WITHIN RANGE
+Time: 7.52s | BPM: 71 | WITHIN RANGE
+Time: 8.32s | BPM: 74 | WITHIN RANGE
+Time: 9.12s | BPM: 75 | WITHIN RANGE
+Time: 9.89s | BPM: 77 | WITHIN RANGE
+
+===== CARDIOEDGE RESULTS =====
+Samples processed: 3600
+Detected heartbeats: 13
+Average BPM: 74.5
+Processing time: 5.723 ms
+Throughput: 629047 samples/sec
+==============================

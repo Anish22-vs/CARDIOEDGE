@@ -1,0 +1,2 @@
+record,samples,reference_beats,detected_beats,TP,FP,FN,sensitivity,precision,F1,mean_timing_error_ms
+100,3600,13,13,13,0,0,100.0,100.0,100.0,10.47008547008547

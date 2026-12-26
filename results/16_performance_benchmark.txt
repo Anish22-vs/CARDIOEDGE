@@ -1,0 +1,30 @@
+Benchmark Run 1
+Processing time: 5.848 ms
+Throughput: 615558 samples/sec
+Benchmark Run 2
+Processing time: 5.703 ms
+Throughput: 631221 samples/sec
+Benchmark Run 3
+Processing time: 5.589 ms
+Throughput: 644085 samples/sec
+Benchmark Run 4
+Processing time: 5.809 ms
+Throughput: 619708 samples/sec
+Benchmark Run 5
+Processing time: 5.505 ms
+Throughput: 653904 samples/sec
+Benchmark Run 6
+Processing time: 5.455 ms
+Throughput: 659924 samples/sec
+Benchmark Run 7
+Processing time: 5.689 ms
+Throughput: 632828 samples/sec
+Benchmark Run 8
+Processing time: 5.853 ms
+Throughput: 615040 samples/sec
+Benchmark Run 9
+Processing time: 5.74 ms
+Throughput: 627214 samples/sec
+Benchmark Run 10
+Processing time: 5.652 ms
+Throughput: 636892 samples/sec
