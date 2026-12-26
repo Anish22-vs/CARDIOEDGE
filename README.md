@@ -13,6 +13,10 @@ ECG-based heart-rate detection must cope with noise, slow baseline drift and var
 
 ## Architecture
 
+![CardioEdge RTL architecture — filter, optimized detector, BPM calculation and verification pipeline](docs/cardioedge_architecture.svg)
+
+**Figure 1 — FPGA-targeted CardioEdge architecture** (author-drawn block diagram reflecting the RTL source files).
+
 ```mermaid
 flowchart TD
     DB["MIT-BIH ECG records · 360 Hz"] --> CONV["Python: mV → signed 16-bit samples"]
@@ -67,6 +71,11 @@ Vivado synthesized, placed and routed the **optimized** Verilog design for **XC7
 
 **These are modeled FPGA implementation estimates, not on-board measurements, ASIC power numbers, or physical deployment results.**
 
+![Estimated FPGA power split from the saved Vivado 2026.2 report](docs/estimated_fpga_power.svg)
+
+**Figure 2 — Report-based power visualization**, not a photograph or measured power trace. The saved report marks overall confidence **Low**.
+
+
 ## Evidence gallery
 
 ### Recorded ECG waveform
@@ -80,6 +89,14 @@ Vivado synthesized, placed and routed the **optimized** Verilog design for **XC7
 ### Earlier simulation waveforms
 ![Earlier Vivado RTL simulation waveform](results/09_integrated_noisy_ecg_simulation.png.png)
 *Earlier-stage Vivado simulation capture from the development history; **not** the final optimized RTL timing/accuracy evidence. For final verification use the testbench, CSV and reports above.*
+
+### Alert simulation evidence
+![Earlier-stage Vivado alert verification waveform](results/05_alert_verification.png.jpg)
+*Vivado alert verification waveform from an **earlier development stage**. The console in this capture reports all its test checks passed. The final optimized implementation evidence is the archived RTL, CSVs and post-route reports.*
+
+### Synthesized netlist illustration
+![Vivado schematic capture of the CardioEdge logical hierarchy](results/SCHEMATIC.png)
+*Actual Vivado schematic capture retained from development. It is a structural netlist view, not the simplified architecture diagram above; do not interpret cell counts visible here as the final optimized utilization.*
 
 ## Code map
 
