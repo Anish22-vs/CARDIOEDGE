@@ -1,256 +1,140 @@
-\# CardioEdge
+# CardioEdge 🫀
+### FPGA-targeted ECG processing · Adaptive R-peak detection · Raspberry Pi validation
 
-\### FPGA-Targeted ECG Signal Processing and Heartbeat Detection Using Verilog RTL
+**CardioEdge** is an educational digital-design and embedded signal-processing prototype. It converts annotated ECG recordings into 16-bit samples, smooths the waveform, detects heartbeats with an adaptive threshold, calculates heart rate, and raises low/high-rate flags. The same problem is explored using a **Python reference model** on a Raspberry Pi and **synthesizable Verilog RTL** verified in simulation and implemented *virtually* for an Artix-7 device using AMD Vivado.
 
+[Explore RTL](rtl/) · [Testbenches](testbench/) · [Python validation](python/) · [Validation CSVs](results/) · [Vivado reports](vivado_reports/)
 
+> **Status:** RTL simulated and Vivado implementation completed. **No physical FPGA board or ECG sensor was used**; measurements below are software/simulation results or FPGA-tool estimates. **Not for clinical use.**
 
-CardioEdge is a digital hardware design project that processes
+## Why this project?
 
-electrocardiogram (ECG) signals to detect heartbeats, calculate
+ECG-based heart-rate detection must cope with noise, slow baseline drift and variations in signal amplitude. A fixed amplitude threshold can miss low-amplitude beats or create false detections. CardioEdge investigates a lightweight, **integer-arithmetic signal-processing datapath** suitable for RTL design and edge-system prototyping.
 
-heart rate, and generate heart-rate alerts.
+## Architecture
 
+```mermaid
+flowchart TD
+    DB["MIT-BIH ECG records · 360 Hz"] --> CONV["Python: mV → signed 16-bit samples"]
+    CONV --> STIM["Sample stream + sample_valid"]
+    STIM --> FIR["ecg_filter.v<br/>4-tap moving average"]
+    FIR --> DET["heartbeat_detector_optimized.v<br/>baseline tracking → |amplitude|<br/>adaptive threshold → refractory gating"]
+    DET --> COUNT["Heartbeat pulse + beat counter"]
+    COUNT --> BPM["heart_rate_calculator.v<br/>RR interval → BPM"]
+    BPM --> ALERT["BPM valid + low/high rate flags"]
+    DB -. "Reference beat annotations" .-> VAL["Python validation / annotation matching"]
+    COUNT -. "RTL beat positions" .-> VAL
+    VAL --> REPORT["TP · FP · FN · sensitivity · precision · F1"]
+    subgraph RTL["cardioedge_top.v — synthesizable Verilog RTL"]
+      STIM
+      FIR
+      DET
+      COUNT
+      BPM
+      ALERT
+    end
+```
 
+**Design details:** The filter computes a four-sample signed average; the detector tracks the baseline and absolute amplitude, applies an adaptive threshold clipped between **400 and 1200** with multiplier **3**, and uses a **72-sample refractory interval** (0.20 s at 360 Hz). The calculator derives BPM from beat-to-beat sample intervals and flags readings below **60 BPM** or above **100 BPM**. `sample_valid` gates state updates, separating the 360 Hz ECG sample rate from the RTL clock.
 
-The project combines Python-based signal analysis, Verilog RTL
+## Results at a glance
 
-development, functional verification, and FPGA implementation analysis.
+| Evidence | Result | Scope |
+|:--|--:|:--|
+| **Python detection F1** | **98.68%** | 5 MIT-BIH records; **3,250,000** samples; micro-averaged |
+| **Python sensitivity / precision** | **98.82% / 98.55%** | 11,395 reference beats across those records |
+| **Integrated RTL F1** | **100%** | **13/13** matched beats on **one 10-second** record-100 segment, ±150 ms tolerance |
+| **Integrated RTL mean timing error** | **3.632 ms** | Same short segment, match-aligned |
+| **Post-route target / WNS** | **20 MHz / +1.618 ns** | Vivado 2026.2; Artix-7 XC7A35T-1 |
+| **Slice LUTs / registers** | **807 / 247** | **3.88% / 0.59%** of target-device capacity |
+| **Estimated FPGA on-chip power** | **75 mW** | Vivado vectorless estimate; **LOW CONFIDENCE** |
 
+### Validation details
 
+**Python reference, five records (100, 101, 103, 105, 200):** 11,260 true positives, 166 false positives and 135 false negatives. A sweep of **27** threshold configurations selected minimum **400**, maximum **1200**, multiplier **3**. See [optimized_validation.csv](results/optimized_validation.csv), [optimized_config.py](python/optimized_config.py) and [optimization results](results/threshold_optimization.csv).
 
-\## System Architecture
+**Integrated RTL, one 10-second segment of record 100:** 13 annotated reference beats and 13 detected beats, with **TP = 13, FP = 0, FN = 0** when each detection is matched at most once within ±54 samples (±150 ms). See [integrated_heartbeat_results.csv](results/integrated_heartbeat_results.csv) and [integrated testbench](testbench/tb_cardioedge_integrated.v). The separate [standalone-detector evaluation](results/rtl_accuracy_report.csv) also matches 13/13 beats, but reports **10.470 ms** mean timing error; it is **not** the integrated-pipeline timing result.
 
+**Interpretation:** The **98.68% F1** figure belongs to the **Python detector across five recordings**. The **100% F1** figure belongs **only to one short integrated RTL simulation**, not to a five-record RTL evaluation or clinical accuracy.
 
+### FPGA implementation analysis
 
-ECG Dataset
+Vivado synthesized, placed and routed the **optimized** Verilog design for **XC7A35T-1**, with a **50 ns clock constraint**. The reported **+1.618 ns setup slack** and **0.000 ns TNS** indicate that the analyzed setup paths meet the target. **Input/output interface delays are not constrained** in the saved timing report, so this is not a complete external-interface timing sign-off.
 
-&#x20;   |
+- [Latest timing summary](vivado_reports/timing_summary.rpt)
+- [Latest resource utilization](vivado_reports/utilization.rpt)
+- [Latest power report](vivado_reports/power.rpt) — **0.075 W**, of which **0.005 W** is estimated dynamic and **0.070 W** static; switching assumptions yield **low confidence**.
 
-&#x20;   v
+**These are modeled FPGA implementation estimates, not on-board measurements, ASIC power numbers, or physical deployment results.**
 
-16-bit ECG Samples
+## Evidence gallery
 
-&#x20;   |
+### Recorded ECG waveform
+![MIT-BIH record-100 ECG signal, 10 seconds](results/01_real_ecg_signal.png.png)
+*Ten seconds of ECG from the dataset used to build the initial RTL stimulus.*
 
-&#x20;   v
+### Filtering experiment
+![Clean, noisy and filtered ECG comparison](results/08_filter_performance.png)
+*Original waveform, injected-noise example and moving-average filter output.*
 
-ECG Noise Reduction Filter
+### Earlier simulation waveforms
+![Earlier Vivado RTL simulation waveform](results/09_integrated_noisy_ecg_simulation.png.png)
+*Earlier-stage Vivado simulation capture from the development history; **not** the final optimized RTL timing/accuracy evidence. For final verification use the testbench, CSV and reports above.*
 
-&#x20;   |
+## Code map
 
-&#x20;   v
+| Location | Responsibility |
+|:--|:--|
+| [`rtl/cardioedge_top.v`](rtl/cardioedge_top.v) | Filter → optimized detector → rate calculator connections |
+| [`rtl/ecg_filter.v`](rtl/ecg_filter.v) | Signed 4-point average |
+| [`rtl/heartbeat_detector_optimized.v`](rtl/heartbeat_detector_optimized.v) | Baseline, adaptive threshold and beat detection |
+| [`rtl/heart_rate_calculator.v`](rtl/heart_rate_calculator.v) | Beat interval, BPM and alert flags |
+| [`testbench/`](testbench/) | Standalone and integrated Verilog tests |
+| [`python/optimized_detector.py`](python/optimized_detector.py) | Raspberry Pi Python reference and validation |
+| [`python/rtl_accuracy_comparison.py`](python/rtl_accuracy_comparison.py) | Standalone RTL beat/annotation matching |
+| [`results/`](results/) | Measured outputs, experiments and images |
+| [`vivado_reports/`](vivado_reports/) | **Optimized** implementation reports |
 
-Adaptive Heartbeat Detector
+Original/experimental detector versions are retained as development history under `rtl/backup/` and `results/`.
 
-&#x20;   |
+## Reproducing the evaluation
 
-&#x20;   v
+**Requirements:** Python 3 with `numpy`, `pandas` and `wfdb`; Icarus Verilog 12 or compatible. Dataset files are intentionally **not** included. Obtain the [MIT-BIH Arrhythmia Database from PhysioNet](https://physionet.org/content/mitdb/) and place record `100` under `dataset/` and records `101`, `103`, `105`, `200` under `dataset/validation/`, including `.dat`, `.hea` and `.atr` files. Dataset usage is subject to PhysioNet's terms and attribution requirements.
 
-Heart Rate Calculator
+```bash
+python -m pip install numpy pandas wfdb
+python python/ecg_to_mem.py
+python python/optimized_detector.py
 
-&#x20;   |
+# Integrated RTL test: run from repo root so $readmemh finds dataset/ecg_samples.mem
+iverilog -g2012 -s tb_cardioedge_integrated -o /tmp/cardioedge_tb \
+  testbench/tb_cardioedge_integrated.v \
+  rtl/cardioedge_top.v rtl/ecg_filter.v \
+  rtl/heartbeat_detector_optimized.v rtl/heart_rate_calculator.v
+vvp /tmp/cardioedge_tb
+```
 
-&#x20;   v
+The simulation writes `results/integrated_heartbeat_results.csv`. To recompute its comparison, align the detected sample indices to the record-100 annotation positions using the ±54-sample one-to-one tolerance noted above. The saved `python/rtl_accuracy_comparison.py` targets **standalone** detector detections and should not be labeled as an integrated-system evaluator without updating its input path.
 
-BPM Output + Heart Rate Alerts
+## Practical advantages and potential applications
 
+- **Hardware-oriented DSP:** Shifts, adds, registers, comparisons and counters create a synthesizable digital signal path.
+- **Noise/baseline handling:** Fixed-length averaging and adaptive amplitude tracking make the detector less dependent on a single raw amplitude threshold; robustness still requires larger RTL testing.
+- **Reproducible verification:** Annotated ECG records and testbench CSVs make algorithm-versus-RTL comparisons auditable.
+- **FPGA-free development:** RTL simulation and device-targeted implementation let students analyze logic and timing without buying a board.
+- **Exploratory use cases:** Biomedical DSP coursework, wearable-sensor algorithm prototyping, edge/FPGA co-design demonstrations and RTL-verification training. **Not** a medical monitor.
 
+## Limitations & next experiments
 
-\## Technologies
+- Validate **optimized integrated RTL across all five records**, including more arrhythmias and noise conditions.
+- Add assertions and automated regression tests, and check BPM/alert flags across corner cases.
+- Add realistic input/output timing constraints and representative switching-activity data for higher-confidence power analysis.
+- Evaluate true sensor input, physical FPGA hardware, latency and energy only if hardware becomes available.
 
+## Conclusion
 
+**CardioEdge demonstrates the full engineering loop:** problem framing → Python reference and optimization → **Verilog RTL** → real-data simulation and annotation matching → Vivado synthesis, placement, routing, timing and utilization analysis → Raspberry Pi execution and reproducible evidence. The project is a **simulation-verified, FPGA-targeted educational prototype**, not an FPGA-board deployment or diagnostic system.
 
-\- Verilog HDL
+**Created by Anish Kuchipudi** · [Portfolio](https://anish-kuchipudi-portfolio.vercel.app/) · [GitHub](https://github.com/Anish22-vs)
 
-\- Python
-
-\- NumPy
-
-\- WFDB
-
-\- Icarus Verilog
-
-\- AMD Vivado 2026.2
-
-\- Raspberry Pi
-
-\- MIT-BIH Arrhythmia Database
-
-
-
-\## RTL Modules
-
-
-
-| Module | Function |
-
-|---|---|
-
-| ecg\_filter.v | ECG signal smoothing |
-
-| heartbeat\_detector\_optimized.v | Adaptive heartbeat detection |
-
-| heart\_rate\_calculator.v | BPM calculation and alerts |
-
-| cardioedge\_top.v | Complete system integration |
-
-
-
-\## Verification Results
-
-
-
-\### Integrated RTL ECG Validation
-
-
-
-Dataset: MIT-BIH Arrhythmia Database, Record 100
-
-
-
-Evaluation segment: 10 seconds
-
-
-
-| Metric | Result |
-
-|---|---|
-
-| Reference heartbeats | 13 |
-
-| Detected heartbeats | 13 |
-
-| True positives | 13 |
-
-| False positives | 0 |
-
-| False negatives | 0 |
-
-| Sensitivity | 100% |
-
-| Precision | 100% |
-
-| F1-score | 100% |
-
-| Mean timing error | 3.632 ms |
-
-
-
-These results apply to the evaluated ECG segment and
-
-do not establish performance across the entire dataset.
-
-
-
-\## FPGA Implementation Results
-
-
-
-Target device: Xilinx Artix-7 XC7A35T
-
-
-
-Target clock frequency: 20 MHz
-
-
-
-| Metric | Result |
-
-|---|---|
-
-| Slice LUTs | 807 |
-
-| Slice Registers | 247 |
-
-| Worst Setup Slack | +1.618 ns |
-
-| Total Negative Slack | 0 ns |
-
-| Estimated On-Chip Power | 0.075 W |
-
-
-
-Timing constraints were met in the Vivado implementation.
-
-
-
-Power is a tool-generated estimate with low confidence,
-
-not a physical power measurement.
-
-
-
-\## Project Structure
-
-
-
-\- rtl/ : Verilog design modules
-
-\- testbench/ : RTL verification testbenches
-
-\- python/ : Signal processing and validation scripts
-
-\- results/ : Experimental results
-
-\- vivado\_reports/ : FPGA implementation reports
-
-\- docs/ : Project documentation
-
-
-
-\## Current Development Status
-
-
-
-\- ECG dataset processing completed
-
-\- RTL heartbeat detector developed
-
-\- Adaptive thresholding implemented
-
-\- Integrated RTL simulation completed
-
-\- FPGA synthesis completed
-
-\- FPGA implementation completed
-
-\- Timing analysis completed
-
-\- Resource utilization analyzed
-
-\- Power estimation completed
-
-
-
-Physical FPGA deployment has not been performed.
-
-
-
-\## Future Improvements
-
-
-
-\- Validation across additional ECG records
-
-\- Improved robustness to noise and arrhythmias
-
-\- Hardware-in-the-loop verification
-
-\- Physical FPGA deployment
-
-\- Real-time ECG sensor integration
-
-
-
-\## Disclaimer
-
-
-
-CardioEdge is an educational engineering prototype.
-
-
-
-It is not a certified medical device and must not
-
-be used for clinical diagnosis or patient monitoring.
-
+*MIT-BIH Arrhythmia Database: Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. IEEE Eng Med Biol Mag. 2001;20(3):45–50.*
