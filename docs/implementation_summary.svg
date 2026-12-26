@@ -11,10 +11,10 @@
 <text x="75" y="173" class="label">Target clock</text><text x="75" y="229" class="value">20 MHz</text><text x="75" y="257" class="note">50 ns period</text>
 <text x="436" y="173" class="label">Worst setup slack</text><text x="436" y="229" class="value">+1.618 ns</text><text x="436" y="257" class="note">0 failing setup endpoints</text>
 <text x="797" y="173" class="label">Total negative slack</text><text x="797" y="229" class="value">0.000 ns</text><text x="797" y="257" class="note">Constraints met on analyzed paths</text>
-<text x="52" y="336" class="label">Slice LUT utilization</text><text x="1010" y="336" class="percent">807 / 20,800 • 3.88%</text>
+<text x="52" y="336" class="label">Slice LUT utilization</text><text x="1080" y="336" text-anchor="end" class="percent">807 / 20,800 • 3.88%</text>
 <rect x="50" y="352" width="1037" height="24" rx="12" fill="#254044"/>
 <rect x="50" y="352" width="40.25" height="24" rx="12" fill="url(#green)"/>
-<text x="52" y="421" class="label">Slice register utilization</text><text x="1010" y="421" class="percent">247 / 41,600 • 0.59%</text>
+<text x="52" y="421" class="label">Slice register utilization</text><text x="1080" y="421" text-anchor="end" class="percent">247 / 41,600 • 0.59%</text>
 <rect x="50" y="438" width="1037" height="24" rx="12" fill="#254044"/>
 <rect x="50" y="438" width="7" height="24" rx="3" fill="url(#green)"/>
 <text x="50" y="501" class="note">Source: vivado_reports/timing_summary.rpt and utilization.rpt. External input/output delays not specified; no physical FPGA test.</text>
