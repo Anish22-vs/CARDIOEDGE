@@ -71,9 +71,13 @@ Vivado synthesized, placed and routed the **optimized** Verilog design for **XC7
 
 **These are modeled FPGA implementation estimates, not on-board measurements, ASIC power numbers, or physical deployment results.**
 
+![Vivado post-route implementation summary with LUT/register utilization and timing margin](docs/implementation_summary.svg)
+
+**Figure 2 — Report-derived utilization and timing summary.** The **+1.618 ns** WNS is from the **optimized** routed design; this visualization is **not** a photo of the application or FPGA board.
+
 ![Estimated FPGA power split from the saved Vivado 2026.2 report](docs/estimated_fpga_power.svg)
 
-**Figure 2 — Report-based power visualization**, not a photograph or measured power trace. The saved report marks overall confidence **Low**.
+**Figure 3 — Report-based power visualization**, not a photograph or measured power trace. The saved report marks overall confidence **Low**.
 
 
 ## Evidence gallery
